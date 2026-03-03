@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel – Verde &amp; Flor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}" />
+</head>
+<body class="dashboard-page">
+
+  <!-- ── TOP BAR ── -->
+  <header class="admin-topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="admin-brand">
+        <span class="login-leaf">✦</span>
+        <span>Verde &amp; Flor</span>
+        <span class="admin-badge">Admin</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <a href="{{ url_for('index') }}" target="_blank" class="topbar-btn outline">
+        Ver sitio ↗
+      </a>
+      <a href="{{ url_for('admin_logout') }}" class="topbar-btn danger">
+        Cerrar sesión
+      </a>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">General</div>
+        <ul class="sidebar-nav" id="sidebar-nav-general">
+          <li>
+            <button class="sidebar-item" data-section-id="site">
+              <span class="si-icon">⚙</span> Configuración del sitio
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-group-label">Páginas</div>
+        <ul class="sidebar-nav" id="sidebar-nav-pages">
+          <!-- populated by admin.js -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ── EDITOR MAIN ── -->
+    <main class="admin-editor" id="admin-editor">
+      <div class="editor-empty" id="editor-empty">
+        <div class="editor-empty-icon">✦</div>
+        <h2>Selecciona una sección</h2>
+        <p>Elige una página o sección del menú lateral para comenzar a editar el contenido.</p>
+      </div>
+
+      <!-- Editor panel (hidden until a section is selected) -->
+      <div class="editor-panel" id="editor-panel" style="display:none">
+        <div class="editor-header">
+          <div>
+            <h2 id="editor-title"></h2>
+            <p class="editor-subtitle" id="editor-subtitle"></p>
+          </div>
+          <button class="btn-save" id="btn-save">
+            <span class="save-icon">✓</span>
+            <span id="btn-save-label">Guardar cambios</span>
+          </button>
+        </div>
+
+        <!-- Toast notification -->
+        <div class="save-toast" id="save-toast"></div>
+
+        <!-- Form fields rendered here by admin.js -->
+        <div class="editor-fields" id="editor-fields"></div>
+      </div>
+    </main>
+
+  </div><!-- /.admin-layout -->
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
