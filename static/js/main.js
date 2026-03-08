@@ -77,11 +77,8 @@ function renderInicio(data) {
   const split = el('div', 'about-split');
 
   // image side
-  const picWrap = el('div', '');
-  const phDiv = document.createElement('div');
-  phDiv.className = 'img-placeholder';
-  phDiv.innerHTML = `✦ <span class="ph-label">${data.about.image}</span>`;
-  picWrap.appendChild(phDiv);
+  const picWrap = el('div', 'about-img-wrap');
+  picWrap.appendChild(imgEl(data.about.image, data.about.title || 'Sobre nosotros'));
   split.appendChild(picWrap);
 
   // text side
@@ -244,6 +241,11 @@ function renderMantenimiento(data) {
   const plansGrid = el('div', 'cards-grid cards-grid-3');
   data.plans.forEach(plan => {
     const card = el('div', 'plan-card');
+    if (plan.image) {
+      const imgWrap = el('div', 'card-img');
+      imgWrap.appendChild(imgEl(plan.image, plan.title));
+      card.appendChild(imgWrap);
+    }
     const header = el('div', 'plan-header');
     header.innerHTML = `<h3>${plan.title}</h3><span class="plan-frequency">${plan.frequency}</span>`;
     const body = el('div', 'plan-body');
@@ -468,6 +470,10 @@ async function init() {
       '<div style="padding:4rem;text-align:center;color:#666">Error al cargar el contenido. Por favor recarga la página.</div>';
     return;
   }
+
+  // Update site name & page title dynamically
+  document.title = SITE.site.name;
+  document.querySelectorAll('.logo-text').forEach(e => e.textContent = SITE.site.name);
 
   // Build nav
   const navList = document.getElementById('nav-list');
