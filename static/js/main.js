@@ -530,10 +530,11 @@ function navigate(pageId) {
   content.appendChild(renderer(data));
   main.appendChild(content);
 
-  // Close mobile nav
+  // Close mobile nav & dropdowns
   const nav = document.getElementById('main-nav');
   nav.classList.remove('open');
   document.getElementById('nav-toggle').classList.remove('open');
+  document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -572,7 +573,23 @@ async function init() {
       const a = el('a', '', item.label + ' <span class="dropdown-arrow">▾</span>');
       a.href = `#${item.id}`;
       a.dataset.pageId = item.id;
-      a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.id); });
+
+      let clickCount = 0;
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        clickCount++;
+        const isOpen = li.classList.contains('open');
+        // Close all dropdowns
+        document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
+        if (!isOpen) {
+          // First click: open dropdown
+          li.classList.add('open');
+        } else {
+          // Second click (dropdown already open): navigate to the page
+          navigate(item.id);
+        }
+      });
       li.appendChild(a);
 
       const dropMenu = el('ul', 'dropdown-menu');
@@ -618,6 +635,13 @@ async function init() {
     a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.id); });
     li.appendChild(a);
     footerNavList.appendChild(li);
+  });
+
+  // Close dropdowns on outside click
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.nav-dropdown')) {
+      document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
+    }
   });
 
   // Header scroll shadow
