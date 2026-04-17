@@ -16,20 +16,51 @@
       "copyright": "© 2026 bLUMEN & rASEN. Todos los derechos reservados."
     }
   },
-
   "nav": [
-    { "id": "inicio",          "label": "Inicio" },
-    { "id": "floristeria",     "label": "Floristería" },
-    { "id": "paisajismo",      "label": "Paisajismo" },
-    { "id": "mantenimiento",   "label": "Mantenimiento" },
-    { "id": "asistencia",      "label": "Asistencia" },
-    { "id": "sistemas-riego",  "label": "Sistemas de Riego" },
-    { "id": "vivero-urbano",   "label": "Vivero Urbano" },
-    { "id": "contactenos",     "label": "Contáctenos" }
+    {
+      "id": "inicio",
+      "label": "Inicio"
+    },
+    {
+      "id": "asistencia",
+      "label": "Asistencia puntual",
+      "dropdown": [
+        {
+          "id": "puesta-a-punto",
+          "label": "Puesta a punto"
+        },
+        {
+          "id": "poda-setos",
+          "label": "Poda de setos"
+        },
+        {
+          "id": "fumigacion",
+          "label": "Fumigación"
+        },
+        {
+          "id": "poda-arboles",
+          "label": "Poda de árboles"
+        },
+        {
+          "id": "abonado",
+          "label": "Abonado de jardines"
+        },
+        {
+          "id": "abonos-utilizados",
+          "label": "Los abonos"
+        }
+      ]
+    },
+    {
+      "id": "mantenimiento",
+      "label": "Mantenimiento de zonas ajardinadas"
+    },
+    {
+      "id": "contactenos",
+      "label": "Contáctenos"
+    }
   ],
-
   "pages": {
-
     "inicio": {
       "hero": {
         "title": "Donde la naturaleza encuentra el arte",
@@ -70,267 +101,108 @@
         }
       ],
       "stats": [
-        { "value": "10+",  "label": "Años de experiencia" },
-        { "value": "500+", "label": "Proyectos completados" },
-        { "value": "300+", "label": "Clientes satisfechos" },
-        { "value": "15",   "label": "Especialistas en flora" }
+        {
+          "value": "10+",
+          "label": "Años de experiencia"
+        },
+        {
+          "value": "500+",
+          "label": "Proyectos completados"
+        },
+        {
+          "value": "300+",
+          "label": "Clientes satisfechos"
+        },
+        {
+          "value": "15",
+          "label": "Especialistas en flora"
+        }
       ]
     },
-
-    "floristeria": {
-      "hero": {
-        "title": "Floristería",
-        "subtitle": "Arte floral que habla por ti",
-        "image": "images/floristeria/home-page-1.webp"
-      },
-      "intro": {
-        "title": "Flores para cada momento",
-        "text": "Nuestra floristería es un espacio dedicado a la creatividad y la belleza natural. Contamos con una amplia selección de flores frescas, follajes y elementos decorativos para crear arreglos únicos que expresen exactamente lo que deseas transmitir. Desde una rosa solitaria hasta una composición elaborada para un gran evento, cada creación lleva nuestra firma de calidad y elegancia."
-      },
-      "services": [
-        {
-          "title": "Arreglos Florales",
-          "text": "Composiciones personalizadas para bodas, cumpleaños, aniversarios y cualquier celebración especial. Trabajamos con flores de temporada y de importación para ofrecerte siempre la mejor selección.",
-          "image": "images/floristeria/home-page-1.webp"
-        },
-        {
-          "title": "Ramos de Novia",
-          "text": "Diseñamos el ramo perfecto para el día más importante de tu vida. Nos reunimos contigo para entender tu visión y creamos una pieza única que complemente tu vestido y el estilo de tu boda.",
-          "image": "images/floristeria/home-page-1.webp"
-        },
-        {
-          "title": "Decoración de Eventos",
-          "text": "Transformamos cualquier espacio con decoraciones florales a gran escala. Arcos, centros de mesa, instalaciones colgantes y mucho más para crear ambientes únicos e inolvidables.",
-          "image": "images/floristeria/home-page-1.webp"
-        },
-        {
-          "title": "Flores Preservadas",
-          "text": "Una alternativa elegante y duradera a las flores frescas. Nuestras flores preservadas mantienen su belleza natural por meses o incluso años, siendo el regalo perfecto para ocasiones especiales.",
-          "image": "images/floristeria/home-page-1.webp"
-        }
-      ],
-      "cta": {
-        "text": "¿Tienes un evento especial? Cuéntanos tu idea.",
-        "label": "Solicitar cotización",
-        "target": "contactenos"
-      }
-    },
-
-    "paisajismo": {
-      "hero": {
-        "title": "Paisajismo",
-        "subtitle": "Diseño de espacios verdes que inspiran",
-        "image": "images/paisajismo/paisajismo.jpeg"
-      },
-      "intro": {
-        "title": "Tu jardín, nuestra obra",
-        "text": "El paisajismo es el arte de moldear el entorno natural para crear espacios funcionales tan hermosos como útiles. Nuestro equipo de paisajistas certificados trabaja de la mano contigo desde el concepto inicial hasta la implementación final, garantizando un resultado que supera tus expectativas y armoniza perfectamente con tu arquitectura y estilo de vida."
-      },
-      "services": [
-        {
-          "title": "Diseño de Jardines Residenciales",
-          "text": "Creamos el jardín de tus sueños en tu hogar. Analizamos el espacio, el clima y tus preferencias personales para diseñar un jardín que florezca durante todo el año con mínimo esfuerzo de mantenimiento.",
-          "image": "images/paisajismo/paisajismo.jpeg"
-        },
-        {
-          "title": "Paisajismo Corporativo",
-          "text": "Las áreas verdes mejoran el bienestar de los empleados y proyectan una imagen profesional. Diseñamos espacios exteriores e interiores para oficinas, hoteles, centros comerciales y cualquier espacio corporativo.",
-          "image": "images/paisajismo/paisajismo.jpeg"
-        },
-        {
-          "title": "Jardines Verticales",
-          "text": "Aprovechamos las superficies verticales para crear muros verdes que aíslan, embellecen y mejoran la calidad del aire. Ideales para espacios pequeños urbanos o como elemento decorativo de impacto.",
-          "image": "images/paisajismo/paisajismo.jpeg"
-        },
-        {
-          "title": "Terrazas y Balcones",
-          "text": "Convertimos terrazas y balcones en verdaderos oasis urbanos. Espacios pequeños con grandes posibilidades donde cada centímetro cuenta para crear un refugio verde en la ciudad.",
-          "image": "images/paisajismo/paisajismo.jpeg"
-        }
-      ],
-      "process": {
-        "title": "Nuestro Proceso",
-        "steps": [
-          { "number": "01", "title": "Consulta inicial",        "text": "Visitamos tu espacio y escuchamos tus ideas y necesidades." },
-          { "number": "02", "title": "Diseño y propuesta",      "text": "Presentamos un diseño detallado con plantas, materiales y presupuesto." },
-          { "number": "03", "title": "Implementación",          "text": "Nuestro equipo lleva a cabo el proyecto con precisión y cuidado." },
-          { "number": "04", "title": "Seguimiento post-obra",   "text": "Te acompañamos en los primeros meses para asegurar el éxito del jardín." }
-        ]
-      },
-      "cta": {
-        "text": "Comencemos a diseñar tu espacio ideal.",
-        "label": "Solicitar visita",
-        "target": "contactenos"
-      }
-    },
-
-    "mantenimiento": {
-      "hero": {
-        "title": "Mantenimiento",
-        "subtitle": "Tu jardín siempre en su mejor estado",
-        "image": "images/mantenimiento/pro-gardener.jpg"
-      },
-      "intro": {
-        "title": "Jardines que siempre lucen perfectos",
-        "text": "Un jardín hermoso requiere cuidado constante y experto. Nuestro servicio de mantenimiento garantiza que tus espacios verdes luzcan impecables durante todo el año. Contamos con planes personalizados que se adaptan a las necesidades específicas de cada jardín y a tu presupuesto, con personal certificado y equipos de alta tecnología."
-      },
-      "plans": [
-        {
-          "title": "Plan Básico",
-          "frequency": "Mensual",
-          "text": "Ideal para jardines pequeños y de bajo mantenimiento. Incluye poda, fertilización básica, control de malezas y revisión general del estado de las plantas.",
-          "image": "images/mantenimiento/pro-gardener.jpg",
-          "features": ["Poda y corte", "Control de malezas", "Fertilización básica", "Limpieza general"]
-        },
-        {
-          "title": "Plan Integral",
-          "frequency": "Quincenal",
-          "text": "Para jardines medianos o con especies que requieren mayor atención. Mantenimiento completo con tratamientos preventivos contra plagas y enfermedades.",
-          "image": "images/mantenimiento/shutterstock_2207038611-1-1.jpg",
-          "features": ["Todo el Plan Básico", "Control de plagas y enfermedades", "Abonado especializado", "Revisión de sistema de riego"]
-        },
-        {
-          "title": "Plan Premium",
-          "frequency": "Semanal",
-          "text": "El cuidado más completo para jardines grandes, corporativos o de alta exigencia. Atención personalizada con un especialista asignado y reporte mensual de estado.",
-          "image": "images/mantenimiento/6bda94_fac7d0e255df4058a47016e14477ede0~mv2.jpg",
-          "features": ["Todo el Plan Integral", "Atención prioritaria", "Especialista asignado", "Reporte mensual detallado", "Reposición de plantas"]
-        }
-      ],
-      "cta": {
-        "text": "Cuida tu inversión con nuestro servicio profesional.",
-        "label": "Consultar planes",
-        "target": "contactenos"
-      }
-    },
-
     "asistencia": {
       "hero": {
-        "title": "Asistencia Técnica",
-        "subtitle": "Expertos a tu disposición",
-        "image": "images/asistencia/jardin.jpg"
-      },
-      "intro": {
-        "title": "Asesoría experta cuando la necesitas",
-        "text": "¿Tus plantas no lucen como antes? ¿No sabes qué especie elegir para un espacio determinado? Nuestro servicio de asistencia técnica pone a tu disposición a especialistas en horticultura y botánica para resolver cualquier duda o problema relacionado con tus plantas y jardines, ofreciendo soluciones prácticas y efectivas adaptadas a cada caso."
+        "title": "Asistencia puntual",
+        "subtitle": "Intervenciones exactas cuando tu jardín más lo necesita",
+        "image": "images/main_images/puesta a punto de jardines 1.jpg"
       },
       "services": [
         {
-          "title": "Diagnóstico Fitosanitario",
-          "text": "Identificamos enfermedades, plagas y deficiencias nutricionales en tus plantas. Realizamos un análisis detallado y te entregamos un plan de tratamiento personalizado para recuperar la salud de tu jardín.",
-          "image": "images/asistencia/jardin.jpg"
+          "id": "puesta-a-punto",
+          "title": "Puesta a punto",
+          "text": "Restauramos la vitalidad y orden de su jardín.",
+          "image": "images/main_images/puesta a punto de jardines 1.jpg"
         },
         {
-          "title": "Asesoría en Selección de Plantas",
-          "text": "Te ayudamos a elegir las plantas ideales para cada espacio, considerando las condiciones de luz, humedad, temperatura y mantenimiento disponible, asegurando el éxito de tu jardín desde el inicio.",
-          "image": "images/asistencia/jardin.jpg"
+          "id": "poda-setos",
+          "title": "Poda de setos",
+          "text": "Mantenimiento experto de setos y arbustos.",
+          "image": "images/main_images/poda y perfilado de setos 1.jpg"
         },
         {
-          "title": "Capacitación y Talleres",
-          "text": "Ofrecemos talleres prácticos para aficionados y profesionales. Aprende sobre jardinería urbana, compostaje, propagación de plantas, diseño paisajístico básico y mucho más en nuestras sesiones grupales o individuales.",
-          "image": "images/asistencia/jardin.jpg"
+          "id": "fumigacion",
+          "title": "Fumigación",
+          "text": "Control de plagas y enfermedades de forma segura.",
+          "image": "images/main_images/fumigacion de jardines 1.jpg"
         },
         {
-          "title": "Visita Técnica a Domicilio",
-          "text": "Nuestros especialistas visitan tu hogar o empresa para evaluar in situ las necesidades de tus plantas y jardines. Recibirás un informe completo con recomendaciones detalladas y accesibles.",
-          "image": "images/asistencia/jardin.jpg"
+          "id": "poda-arboles",
+          "title": "Poda de árboles",
+          "text": "Intervenciones profesionales en sus árboles.",
+          "image": "images/main_images/poda de arboles 1.jpg"
+        },
+        {
+          "id": "abonado",
+          "title": "Abonado",
+          "text": "Proporcionamos los nutrientes necesarios a la tierra.",
+          "image": "images/main_images/Abonado de jardines 1.jpg"
+        },
+        {
+          "id": "abonos-utilizados",
+          "title": "Abonos utilizados",
+          "text": "Mineral, Mantillo, y Organomineral.",
+          "image": "images/main_images/abono mantillo 1.jpg"
         }
-      ],
-      "cta": {
-        "text": "¿Tienes dudas sobre tus plantas? Estamos aquí para ayudarte.",
-        "label": "Solicitar asesoría",
-        "target": "contactenos"
-      }
+      ]
     },
-
-    "sistemas-riego": {
+    "mantenimiento": {
       "hero": {
-        "title": "Sistemas de Riego",
-        "subtitle": "Agua inteligente, jardines saludables",
-        "image": "images/riego/Drip-Irrigation.jpg"
-      },
-      "intro": {
-        "title": "Eficiencia hídrica al servicio de tu jardín",
-        "text": "Un sistema de riego bien diseñado e instalado es la base de un jardín saludable y sostenible. Garantiza que cada planta reciba exactamente la cantidad de agua que necesita, optimiza el consumo hídrico, ahorra tiempo y reduce costos. En Verde & Flor somos especialistas en el diseño e instalación de sistemas de riego para proyectos de todo tamaño."
+        "title": "Mantenimiento de zonas ajardinadas",
+        "subtitle": "Espacios verdes impecables durante todo el año",
+        "image": ""
       },
       "services": [
         {
-          "title": "Riego por Goteo",
-          "text": "El método más eficiente para huertos, jardines ornamentales y jardineras. Conduce el agua directamente a la raíz de cada planta, minimizando la evaporación y el desperdicio. Ideal para zonas áridas o plantas de alto valor.",
-          "image": "images/riego/riego-goteo.jpg"
+          "title": "Comunidades",
+          "text": "Soluciones integrales de mantenimiento para comunidades de vecinos.",
+          "image": ""
         },
         {
-          "title": "Riego por Aspersión",
-          "text": "Perfecto para grandes superficies de césped y jardines uniformes. Nuestros sistemas de aspersión cubren amplias áreas de forma homogénea, manteniendo céspedes y plantas siempre bien hidratados.",
-          "image": "images/riego/Drip-Irrigation.jpg"
+          "title": "Oficinas",
+          "text": "Entornos verdes corporativos que inspiran a sus empleados y visitantes.",
+          "image": ""
         },
         {
-          "title": "Riego Automatizado e Inteligente",
-          "text": "Instalamos controladores y sensores de humedad que programan y ajustan el riego automáticamente según las condiciones climáticas. Tu jardín se regará solo, de forma óptima, sin que debas preocuparte por ello.",
-          "image": "images/riego/riego-goteo.jpg"
+          "title": "Edificios Gubernamentales",
+          "text": "Cuidado especializado para espacios institucionales y áreas públicas.",
+          "image": ""
         },
         {
-          "title": "Mantenimiento de Sistemas",
-          "text": "Revisamos, reparamos y optimizamos sistemas de riego existentes. Detectamos fugas, obstrucciones y fallos en programadores para garantizar el correcto funcionamiento de toda la instalación.",
-          "image": "images/riego/Drip-Irrigation.jpg"
+          "title": "Chalets",
+          "text": "Mantenimiento exclusivo para jardines residenciales privados.",
+          "image": ""
+        },
+        {
+          "title": "Aticos",
+          "text": "Gestión de terrazas y espacios en altura con requerimientos especiales.",
+          "image": ""
+        },
+        {
+          "title": "Bajos",
+          "text": "Tratamiento intensivo para patios y jardines de planta baja.",
+          "image": ""
         }
-      ],
-      "cta": {
-        "text": "Optimiza el uso del agua en tu jardín.",
-        "label": "Solicitar diagnóstico",
-        "target": "contactenos"
-      }
+      ]
     },
-
-    "vivero-urbano": {
-      "hero": {
-        "title": "Vivero Urbano",
-        "subtitle": "La naturaleza al alcance de tu mano",
-        "image": "images/vivero/vivero.jpg"
-      },
-      "intro": {
-        "title": "Plantas seleccionadas con amor",
-        "text": "Nuestro vivero urbano es mucho más que una tienda de plantas. Es un espacio donde la naturaleza y la ciudad se encuentran, donde cada ejemplar ha sido cultivado con dedicación y seleccionado por nuestros expertos. Encontrarás una amplia variedad de especies ornamentales, frutales, aromáticas y suculentas, junto con todo lo necesario para su cuidado."
-      },
-      "categories": [
-        {
-          "title": "Plantas de Interior",
-          "text": "Selección curada de plantas ideales para espacios interiores con poca luz. Pothos, helechos, ficus, monsteras y muchas otras especies que purifican el aire y llenan tu hogar de vida.",
-          "image": "images/vivero/vivero.jpg"
-        },
-        {
-          "title": "Plantas de Exterior",
-          "text": "Arbustos, flores de temporada, gramíneas ornamentales y plantas perennes para llenar de color y textura tus jardines, terrazas y balcones durante todo el año.",
-          "image": "images/vivero/vivero.jpg"
-        },
-        {
-          "title": "Suculentas y Cactáceas",
-          "text": "Una colección especial de suculentas y cactus de todo el mundo. Perfectas para quienes buscan plantas de bajo mantenimiento con un carácter estético único y contemporáneo.",
-          "image": "images/vivero/vivero.jpg"
-        },
-        {
-          "title": "Aromáticas y Medicinales",
-          "text": "Lavanda, albahaca, romero, menta, tomillo y otras plantas aromáticas y medicinales. Perfectas para jardines de cocina, baños y espacios que merecen un toque sensorial especial.",
-          "image": "images/vivero/vivero.jpg"
-        },
-        {
-          "title": "Árboles y Frutales",
-          "text": "Variedad de árboles ornamentales y frutales para completar proyectos de paisajismo o disfrutar de frutos frescos cultivados en casa. Asesoría incluida sobre la especie ideal para tu espacio.",
-          "image": "images/vivero/vivero.jpg"
-        },
-        {
-          "title": "Sustrato y Accesorios",
-          "text": "Todo lo necesario para el cuidado de tus plantas: sustratos especializados, fertilizantes orgánicos, macetas artesanales, herramientas de jardinería y productos fitosanitarios de calidad.",
-          "image": "images/vivero/vivero.jpg"
-        }
-      ],
-      "cta": {
-        "text": "Visítanos y encuentra la planta perfecta para ti.",
-        "label": "Cómo llegar",
-        "target": "contactenos"
-      }
-    },
-
     "contactenos": {
       "hero": {
         "title": "Contáctenos",
@@ -342,24 +214,112 @@
         "text": "Ya sea que tengas un proyecto en mente, necesites una cotización o simplemente quieras saber más sobre nuestros servicios, estaremos encantados de escucharte. Nuestro equipo está disponible para atenderte de lunes a sábado."
       },
       "info": {
-        "phone":   "+1 (000) 000-0000",
-        "email":   "info@verdeyflor.com",
+        "phone": "+1 (000) 000-0000",
+        "email": "info@verdeyflor.com",
         "address": "Calle Principal #123, Ciudad",
-        "hours":   "Lunes a Viernes: 8:00 am – 6:00 pm | Sábado: 9:00 am – 2:00 pm"
+        "hours": "Lunes a Viernes: 8:00 am – 6:00 pm | Sábado: 9:00 am – 2:00 pm"
       },
       "form": {
-        "title":          "Envíanos un mensaje",
+        "title": "Envíanos un mensaje",
         "fields": [
-          { "id": "nombre",   "label": "Nombre completo",       "type": "text",     "placeholder": "Tu nombre" },
-          { "id": "email",    "label": "Correo electrónico",    "type": "email",    "placeholder": "tuemail@ejemplo.com" },
-          { "id": "telefono", "label": "Teléfono (opcional)",   "type": "tel",      "placeholder": "+1 (000) 000-0000" },
-          { "id": "servicio", "label": "Servicio de interés",   "type": "select",   "options": ["Floristería","Paisajismo","Mantenimiento","Asistencia Técnica","Sistemas de Riego","Vivero Urbano","Otro"] },
-          { "id": "mensaje",  "label": "Mensaje",               "type": "textarea", "placeholder": "Cuéntanos sobre tu proyecto o consulta..." }
+          {
+            "id": "nombre",
+            "label": "Nombre completo",
+            "type": "text",
+            "placeholder": "Tu nombre"
+          },
+          {
+            "id": "email",
+            "label": "Correo electrónico",
+            "type": "email",
+            "placeholder": "tuemail@ejemplo.com"
+          },
+          {
+            "id": "telefono",
+            "label": "Teléfono (opcional)",
+            "type": "tel",
+            "placeholder": "+1 (000) 000-0000"
+          },
+          {
+            "id": "servicio",
+            "label": "Servicio de interés",
+            "type": "select",
+            "options": [
+              "Floristería",
+              "Paisajismo",
+              "Mantenimiento",
+              "Asistencia Técnica",
+              "Sistemas de Riego",
+              "Vivero Urbano",
+              "Otro"
+            ]
+          },
+          {
+            "id": "mensaje",
+            "label": "Mensaje",
+            "type": "textarea",
+            "placeholder": "Cuéntanos sobre tu proyecto o consulta..."
+          }
         ],
         "submit_label": "Enviar mensaje",
-        "success_msg":  "¡Gracias! Tu mensaje ha sido enviado. Te contactaremos pronto.",
-        "error_msg":    "Hubo un error al enviar tu mensaje. Por favor inténtalo de nuevo."
+        "success_msg": "¡Gracias! Tu mensaje ha sido enviado. Te contactaremos pronto.",
+        "error_msg": "Hubo un error al enviar tu mensaje. Por favor inténtalo de nuevo."
       }
+    },
+    "puesta-a-punto": {
+      "title": "Puesta a punto de jardines",
+      "description": "Restauramos la vitalidad y el orden de su jardín preparándolo para la nueva temporada. Nos encargamos de la limpieza integral.",
+      "images": [
+        "images/main_images/puesta a punto de jardines 1.jpg",
+        "images/main_images/puesta a punto de jardines 2.jpg",
+        "images/main_images/puesta a punto de jardines 3.jpg",
+        "images/main_images/puesta a punto de jardines 4.jpg"
+      ]
+    },
+    "poda-setos": {
+      "title": "Poda y perfilado de setos",
+      "description": "Mantenimiento experto de setos y arbustos para lograr líneas elegantes.",
+      "images": [
+        "images/main_images/poda y perfilado de setos 1.jpg",
+        "images/main_images/poda y perfilado de setos 2.jpg",
+        "images/main_images/poda y perfilado de setos 3.jpg"
+      ]
+    },
+    "fumigacion": {
+      "title": "Fumigación de jardines",
+      "description": "Control de plagas y enfermedades de forma segura.",
+      "images": [
+        "images/main_images/fumigacion de jardines 1.jpg",
+        "images/main_images/fumigacion de jardines 2.jpg",
+        "images/main_images/fumigacion de jardines 3.jpg",
+        "images/main_images/fumigacion de jardines 4.jpg"
+      ]
+    },
+    "poda-arboles": {
+      "title": "Poda de árboles",
+      "description": "Intervenciones profesionales eliminando ramas secas y mejorando captación de luz.",
+      "images": [
+        "images/main_images/poda de arboles 1.jpg",
+        "images/main_images/poda de arboles 2.jpg",
+        "images/main_images/poda de arboles 3.jpg",
+        "images/main_images/poda de arboles 4.jpg"
+      ]
+    },
+    "abonado": {
+      "title": "Abonado de jardines",
+      "description": "Proporcionamos los nutrientes necesarios a la tierra.",
+      "images": [
+        "images/main_images/Abonado de jardines 1.jpg"
+      ]
+    },
+    "abonos-utilizados": {
+      "title": "Los abonos que utilizamos",
+      "description": "Mineral para corrección rápida, Mantillo para proteger raíces, y Organomineral.",
+      "images": [
+        "images/main_images/abono mineral 1.jpg",
+        "images/main_images/abono mantillo 1.jpg",
+        "images/main_images/abono organomineral.jpeg"
+      ]
     }
   }
 }

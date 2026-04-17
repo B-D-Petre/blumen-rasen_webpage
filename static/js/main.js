@@ -118,15 +118,20 @@ function renderInicio(data) {
       <h2>Nuestros Servicios</h2>
       <div class="divider"></div>
     </div>`;
-  const srvGrid = el('div', 'cards-grid cards-grid-4');
-  data.services_preview.forEach(srv => {
+  const srvGrid = el('div', 'cards-grid cards-grid-2');
+
+  // Show only the active nav services (skip inicio / contactenos)
+  const activeServices = SITE.nav.filter(n => n.id !== 'inicio' && n.id !== 'contactenos');
+  activeServices.forEach(srv => {
+    const pageData = SITE.pages[srv.id];
     const card = el('div', 'card service-preview-card');
     card.dataset.nav = srv.id;
     const imgWrap = el('div', 'card-img');
-    imgWrap.appendChild(imgEl(srv.image, srv.title));
+    const heroImg = pageData && pageData.hero ? pageData.hero.image : '';
+    imgWrap.appendChild(imgEl(heroImg, srv.label));
     card.appendChild(imgWrap);
     const body = el('div', 'card-body');
-    body.innerHTML = `<h3>${srv.title}</h3><p>${srv.text}</p>`;
+    body.innerHTML = `<h3>${srv.label}</h3><p>${pageData && pageData.hero ? pageData.hero.subtitle : ''}</p>`;
     card.appendChild(body);
     srvGrid.appendChild(card);
   });
@@ -145,23 +150,50 @@ function renderServicePage(data, pageId) {
   // Hero
   frag.appendChild(buildInnerHero(data.hero));
 
-  // Intro
-  if (data.intro) {
+  // For asistencia: render a 3x2 image-dominant grid with hover overlay
+  if (pageId === 'asistencia' && items.length) {
     const sec = el('section', 'section section-alt');
     const wrap = el('div', 'container');
-    wrap.innerHTML = `
-      <div class="intro-section">
-        <span class="section-label">${data.hero.title}</span>
-        <h2>${data.intro.title}</h2>
-        <div class="divider"></div>
-        <p style="margin-top:1.25rem">${data.intro.text}</p>
-      </div>`;
+    const grid = el('div', 'asist-grid');
+    items.forEach(item => {
+      const cell = el('div', 'asist-cell');
+      cell.style.cursor = 'pointer';
+
+      // Full-bleed background image or placeholder
+      if (item.image) {
+        const img = document.createElement('img');
+        img.src = `/static/${item.image}`;
+        img.alt = item.title;
+        img.className = 'asist-cell-bg';
+        cell.appendChild(img);
+      } else {
+        const ph = el('div', 'asist-cell-placeholder');
+        ph.innerHTML = '<span>✦</span>';
+        cell.appendChild(ph);
+      }
+
+      // Title strip (top 20%)
+      const titleStrip = el('div', 'asist-cell-title');
+      titleStrip.innerHTML = `<h3>${item.title}</h3>`;
+      cell.appendChild(titleStrip);
+
+      // Hover overlay with description
+      const overlay = el('div', 'asist-cell-overlay');
+      overlay.innerHTML = `<p>${item.text}</p><span class="asist-cell-cta">Ver más →</span>`;
+      cell.appendChild(overlay);
+
+      // Click navigates to subpage
+      if (item.id) {
+        cell.addEventListener('click', () => navigate(item.id));
+      }
+
+      grid.appendChild(cell);
+    });
+    wrap.appendChild(grid);
     sec.appendChild(wrap);
     frag.appendChild(sec);
-  }
-
-  // Cards grid
-  if (items.length) {
+  } else if (items.length) {
+    // Fallback for non-asistencia service pages
     const sec = el('section', 'section section-green');
     const wrap = el('div', 'container');
     const grid = el('div', 'cards-grid cards-grid-2');
@@ -180,32 +212,65 @@ function renderServicePage(data, pageId) {
     frag.appendChild(sec);
   }
 
-  // Process steps (paisajismo)
-  if (data.process) {
-    const sec = el('section', 'section section-alt');
-    const wrap = el('div', 'container');
-    wrap.innerHTML = `
-      <div class="section-header">
-        <span class="section-label">Cómo trabajamos</span>
-        <h2>${data.process.title}</h2>
-        <div class="divider"></div>
-      </div>`;
-    const stepsGrid = el('div', 'steps-grid');
-    data.process.steps.forEach(step => {
-      stepsGrid.innerHTML += `
-        <div class="step-item">
-          <div class="step-number">${step.number}</div>
-          <h3>${step.title}</h3>
-          <p>${step.text}</p>
-        </div>`;
-    });
-    wrap.appendChild(stepsGrid);
-    sec.appendChild(wrap);
-    frag.appendChild(sec);
-  }
-
   // CTA
   if (data.cta) frag.appendChild(buildCtaBanner(data.cta));
+
+  return frag;
+}
+
+/* ── SERVICE SUBPAGE (artistic image gallery + description) ── */
+function renderServiceSubpage(data) {
+  const frag = document.createDocumentFragment();
+
+  // Hero-like header
+  const hero = el('section', 'hero-section hero-inner');
+  if (data.images && data.images[0]) {
+    hero.appendChild(buildHeroBg(data.images[0]));
+  } else {
+    const bg = el('div', 'hero-bg no-image');
+    hero.appendChild(bg);
+  }
+  hero.appendChild(el('div', 'hero-overlay'));
+  const hc = el('div', 'hero-content container');
+  hc.innerHTML = `<h1>${data.title}</h1>`;
+  hero.appendChild(hc);
+  frag.appendChild(hero);
+
+  // Content: description + artistic image gallery
+  const sec = el('section', 'section section-alt');
+  const wrap = el('div', 'container');
+  const layout = el('div', 'subpage-layout');
+
+  // Description column
+  const descCol = el('div', 'subpage-desc');
+  descCol.innerHTML = `
+    <span class="section-label">Asistencia puntual</span>
+    <h2>${data.title}</h2>
+    <div class="divider" style="margin:1rem 0 1.5rem 0"></div>
+    <p>${data.description}</p>
+    <button class="btn btn-outline-green" data-nav="contactenos" style="margin-top:2rem">Solicitar servicio</button>
+    <button class="btn btn-outline-green" data-nav="asistencia" style="margin-top:1rem;margin-left:0">← Volver</button>
+  `;
+
+  // Image gallery column (artistic masonry-like)
+  const galleryCol = el('div', 'subpage-gallery');
+  if (data.images && data.images.length) {
+    data.images.forEach((src, i) => {
+      const imgWrap = el('div', `subpage-gallery-item gi-${i}`);
+      const img = document.createElement('img');
+      img.src = `/static/${src}`;
+      img.alt = `${data.title} ${i + 1}`;
+      img.loading = 'lazy';
+      imgWrap.appendChild(img);
+      galleryCol.appendChild(imgWrap);
+    });
+  }
+
+  layout.appendChild(galleryCol);
+  layout.appendChild(descCol);
+  wrap.appendChild(layout);
+  sec.appendChild(wrap);
+  frag.appendChild(sec);
 
   return frag;
 }
@@ -214,47 +279,55 @@ function renderServicePage(data, pageId) {
 function renderMantenimiento(data) {
   const frag = document.createDocumentFragment();
 
-  frag.appendChild(buildInnerHero(data.hero));
+  if (data.hero) frag.appendChild(buildInnerHero(data.hero));
 
   // Intro
-  const introSec = el('section', 'section section-alt');
-  const introWrap = el('div', 'container');
-  introWrap.innerHTML = `
-    <div class="intro-section">
-      <span class="section-label">${data.hero.title}</span>
-      <h2>${data.intro.title}</h2>
-      <div class="divider"></div>
-      <p style="margin-top:1.25rem">${data.intro.text}</p>
-    </div>`;
-  introSec.appendChild(introWrap);
-  frag.appendChild(introSec);
+  if (data.intro) {
+    const introSec = el('section', 'section section-alt');
+    const introWrap = el('div', 'container');
+    introWrap.innerHTML = `
+      <div class="intro-section">
+        <span class="section-label">${data.hero ? data.hero.title : ''}</span>
+        <h2>${data.intro.title}</h2>
+        <div class="divider"></div>
+        <p style="margin-top:1.25rem">${data.intro.text}</p>
+      </div>`;
+    introSec.appendChild(introWrap);
+    frag.appendChild(introSec);
+  }
 
-  // Plans
+  // Plans / Services
   const plansSec = el('section', 'section section-green');
   const plansWrap = el('div', 'container');
-  plansWrap.innerHTML = `
-    <div class="section-header">
-      <span class="section-label">Nuestros Planes</span>
-      <h2>Elige el plan ideal para ti</h2>
-      <div class="divider"></div>
-    </div>`;
-  const plansGrid = el('div', 'cards-grid cards-grid-3');
-  data.plans.forEach(plan => {
-    const card = el('div', 'plan-card');
-    if (plan.image) {
-      const imgWrap = el('div', 'card-img');
-      imgWrap.appendChild(imgEl(plan.image, plan.title));
-      card.appendChild(imgWrap);
-    }
+  
+  const items = data.services || data.plans || [];
+  
+  const plansGrid = el('div', 'plans-zigzag');
+  items.forEach((item, idx) => {
+    let classes = 'plan-card zigzag-item';
+    if (idx % 2 !== 0) classes += ' zigzag-reverse';
+    const card = el('div', classes);
+    
+    const imgWrap = el('div', 'card-img zigzag-img');
+    imgWrap.appendChild(imgEl(item.image || item.photo, item.title));
+    card.appendChild(imgWrap);
+    
+    const content = el('div', 'zigzag-content');
     const header = el('div', 'plan-header');
-    header.innerHTML = `<h3>${plan.title}</h3><span class="plan-frequency">${plan.frequency}</span>`;
+    header.innerHTML = `<h3>${item.title}</h3>`;
+    
     const body = el('div', 'plan-body');
-    body.innerHTML = `<p>${plan.text}</p>`;
-    const featuresList = el('ul', 'plan-features');
-    plan.features.forEach(f => { featuresList.innerHTML += `<li>${f}</li>`; });
-    body.appendChild(featuresList);
-    card.appendChild(header);
-    card.appendChild(body);
+    body.innerHTML = `<p>${item.text || item.description || ''}</p>`;
+    
+    if (item.features) {
+      const featuresList = el('ul', 'plan-features');
+      item.features.forEach(f => { featuresList.innerHTML += `<li>${f}</li>`; });
+      body.appendChild(featuresList);
+    }
+    
+    content.appendChild(header);
+    content.appendChild(body);
+    card.appendChild(content);
     plansGrid.appendChild(card);
   });
   plansWrap.appendChild(plansGrid);
@@ -403,6 +476,13 @@ const PAGE_MAP = {
   'sistemas-riego':d => renderServicePage(d, 'sistemas-riego'),
   'vivero-urbano': d => renderServicePage(d, 'vivero-urbano'),
   contactenos:     d => renderContactenos(d),
+  // Asistencia subpages
+  'puesta-a-punto':    d => renderServiceSubpage(d),
+  'poda-setos':        d => renderServiceSubpage(d),
+  'fumigacion':        d => renderServiceSubpage(d),
+  'poda-arboles':      d => renderServiceSubpage(d),
+  'abonado':           d => renderServiceSubpage(d),
+  'abonos-utilizados': d => renderServiceSubpage(d),
 };
 
 const PAGE_KEYS = {
@@ -414,6 +494,12 @@ const PAGE_KEYS = {
   'sistemas-riego': 'sistemas-riego',
   'vivero-urbano':  'vivero-urbano',
   contactenos:      'contactenos',
+  'puesta-a-punto':    'puesta-a-punto',
+  'poda-setos':        'poda-setos',
+  'fumigacion':        'fumigacion',
+  'poda-arboles':      'poda-arboles',
+  'abonado':           'abonado',
+  'abonos-utilizados': 'abonos-utilizados',
 };
 
 function navigate(pageId) {
@@ -479,11 +565,35 @@ async function init() {
   const navList = document.getElementById('nav-list');
   SITE.nav.forEach(item => {
     const li = el('li');
-    const a  = el('a', '', item.label);
-    a.href           = `#${item.id}`;
-    a.dataset.pageId = item.id;
-    a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.id); });
-    li.appendChild(a);
+
+    if (item.dropdown && item.dropdown.length) {
+      // Dropdown nav item
+      li.className = 'nav-dropdown';
+      const a = el('a', '', item.label + ' <span class="dropdown-arrow">▾</span>');
+      a.href = `#${item.id}`;
+      a.dataset.pageId = item.id;
+      a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.id); });
+      li.appendChild(a);
+
+      const dropMenu = el('ul', 'dropdown-menu');
+      item.dropdown.forEach(sub => {
+        const subLi = el('li');
+        const subA = el('a', '', sub.label);
+        subA.href = `#${sub.id}`;
+        subA.dataset.pageId = sub.id;
+        subA.addEventListener('click', (e) => { e.preventDefault(); navigate(sub.id); });
+        subLi.appendChild(subA);
+        dropMenu.appendChild(subLi);
+      });
+      li.appendChild(dropMenu);
+    } else {
+      const a = el('a', '', item.label);
+      a.href = `#${item.id}`;
+      a.dataset.pageId = item.id;
+      a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.id); });
+      li.appendChild(a);
+    }
+
     navList.appendChild(li);
   });
 
