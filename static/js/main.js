@@ -148,7 +148,7 @@ function renderServicePage(data, pageId) {
   const items = data.services || data.categories || [];
 
   // Hero
-  frag.appendChild(buildInnerHero(data.hero));
+  frag.appendChild(buildInnerHero(data.hero, pageId === 'asistencia' ? items : null));
 
   // For asistencia: render a 3x2 image-dominant grid with hover overlay
   if (pageId === 'asistencia' && items.length) {
@@ -243,13 +243,15 @@ function renderServiceSubpage(data) {
 
   // Description column
   const descCol = el('div', 'subpage-desc');
+  const parentLabel = data.parentLabel || 'Asistencia puntual';
+  const parentId = data.parent || 'asistencia';
   descCol.innerHTML = `
-    <span class="section-label">Asistencia puntual</span>
+    <span class="section-label">${parentLabel}</span>
     <h2>${data.title}</h2>
     <div class="divider" style="margin:1rem 0 1.5rem 0"></div>
     <p>${data.description}</p>
     <button class="btn btn-outline-green" data-nav="contactenos" style="margin-top:2rem">Solicitar servicio</button>
-    <button class="btn btn-outline-green" data-nav="asistencia" style="margin-top:1rem;margin-left:0">← Volver</button>
+    <button class="btn btn-outline-green" data-nav="${parentId}" style="margin-top:1rem;margin-left:0">← Volver</button>
   `;
 
   // Image gallery column (artistic masonry-like)
@@ -278,8 +280,9 @@ function renderServiceSubpage(data) {
 /* ── MANTENIMIENTO ── */
 function renderMantenimiento(data) {
   const frag = document.createDocumentFragment();
+  const items = data.services || [];
 
-  if (data.hero) frag.appendChild(buildInnerHero(data.hero));
+  if (data.hero) frag.appendChild(buildInnerHero(data.hero, items));
 
   // Intro
   if (data.intro) {
@@ -296,43 +299,69 @@ function renderMantenimiento(data) {
     frag.appendChild(introSec);
   }
 
-  // Plans / Services
-  const plansSec = el('section', 'section section-green');
-  const plansWrap = el('div', 'container');
-  
-  const items = data.services || data.plans || [];
-  
-  const plansGrid = el('div', 'plans-zigzag');
-  items.forEach((item, idx) => {
-    let classes = 'plan-card zigzag-item';
-    if (idx % 2 !== 0) classes += ' zigzag-reverse';
-    const card = el('div', classes);
-    
-    const imgWrap = el('div', 'card-img zigzag-img');
-    imgWrap.appendChild(imgEl(item.image || item.photo, item.title));
-    card.appendChild(imgWrap);
-    
-    const content = el('div', 'zigzag-content');
-    const header = el('div', 'plan-header');
-    header.innerHTML = `<h3>${item.title}</h3>`;
-    
-    const body = el('div', 'plan-body');
-    body.innerHTML = `<p>${item.text || item.description || ''}</p>`;
-    
-    if (item.features) {
-      const featuresList = el('ul', 'plan-features');
-      item.features.forEach(f => { featuresList.innerHTML += `<li>${f}</li>`; });
-      body.appendChild(featuresList);
-    }
-    
-    content.appendChild(header);
-    content.appendChild(body);
-    card.appendChild(content);
-    plansGrid.appendChild(card);
-  });
-  plansWrap.appendChild(plansGrid);
-  plansSec.appendChild(plansWrap);
-  frag.appendChild(plansSec);
+  // Services as asist-grid style (same as asistencia)
+  if (items.length) {
+    const sec = el('section', 'section section-alt');
+    const wrap = el('div', 'container');
+    const grid = el('div', 'asist-grid');
+    items.forEach(item => {
+      const cell = el('div', 'asist-cell');
+      cell.style.cursor = 'pointer';
+
+      // Rotating images container
+      if (item.images && item.images.length > 1) {
+        item.images.forEach((src, i) => {
+          const img = document.createElement('img');
+          img.src = `/static/${src}`;
+          img.alt = item.title;
+          img.className = 'asist-cell-bg asist-rotating';
+          if (i === 0) img.classList.add('active');
+          img.style.opacity = i === 0 ? '1' : '0';
+          cell.appendChild(img);
+        });
+        // Start rotation
+        let currentIdx = 0;
+        setInterval(() => {
+          const imgs = cell.querySelectorAll('.asist-rotating');
+          imgs[currentIdx].style.opacity = '0';
+          imgs[currentIdx].classList.remove('active');
+          currentIdx = (currentIdx + 1) % imgs.length;
+          imgs[currentIdx].style.opacity = '1';
+          imgs[currentIdx].classList.add('active');
+        }, 3000);
+      } else if (item.image) {
+        const img = document.createElement('img');
+        img.src = `/static/${item.image}`;
+        img.alt = item.title;
+        img.className = 'asist-cell-bg';
+        cell.appendChild(img);
+      } else {
+        const ph = el('div', 'asist-cell-placeholder');
+        ph.innerHTML = '<span>✦</span>';
+        cell.appendChild(ph);
+      }
+
+      // Title strip
+      const titleStrip = el('div', 'asist-cell-title');
+      titleStrip.innerHTML = `<h3>${item.title}</h3>`;
+      cell.appendChild(titleStrip);
+
+      // Hover overlay
+      const overlay = el('div', 'asist-cell-overlay');
+      overlay.innerHTML = `<p>${item.text}</p><span class="asist-cell-cta">Ver más →</span>`;
+      cell.appendChild(overlay);
+
+      // Click navigates to subpage
+      if (item.id) {
+        cell.addEventListener('click', () => navigate(item.id));
+      }
+
+      grid.appendChild(cell);
+    });
+    wrap.appendChild(grid);
+    sec.appendChild(wrap);
+    frag.appendChild(sec);
+  }
 
   if (data.cta) frag.appendChild(buildCtaBanner(data.cta));
   return frag;
@@ -444,12 +473,23 @@ function renderContactenos(data) {
 }
 
 /* ── HELPERS ── */
-function buildInnerHero(hero) {
+function buildInnerHero(hero, submenuItems) {
   const section = el('section', 'hero-section hero-inner');
   section.appendChild(buildHeroBg(hero.image));
   section.appendChild(el('div', 'hero-overlay'));
   const hc = el('div', 'hero-content container');
   hc.innerHTML = `<h1>${hero.title}</h1><p>${hero.subtitle}</p>`;
+  if (submenuItems && submenuItems.length) {
+    const menuBar = el('nav', 'hero-submenu');
+    submenuItems.forEach(item => {
+      const a = el('a', 'hero-submenu-link', item.title || item.label);
+      a.href = `#${item.id}`;
+      a.dataset.nav = item.id;
+      a.addEventListener('click', (e) => { e.preventDefault(); navigate(item.id); });
+      menuBar.appendChild(a);
+    });
+    hc.appendChild(menuBar);
+  }
   section.appendChild(hc);
   return section;
 }
@@ -483,6 +523,13 @@ const PAGE_MAP = {
   'poda-arboles':      d => renderServiceSubpage(d),
   'abonado':           d => renderServiceSubpage(d),
   'abonos-utilizados': d => renderServiceSubpage(d),
+  // Mantenimiento subpages
+  'mant-comunidades':     d => renderServiceSubpage(d),
+  'mant-oficinas':        d => renderServiceSubpage(d),
+  'mant-gubernamentales': d => renderServiceSubpage(d),
+  'mant-chalets':         d => renderServiceSubpage(d),
+  'mant-aticos':          d => renderServiceSubpage(d),
+  'mant-bajos':           d => renderServiceSubpage(d),
 };
 
 const PAGE_KEYS = {
@@ -500,6 +547,13 @@ const PAGE_KEYS = {
   'poda-arboles':      'poda-arboles',
   'abonado':           'abonado',
   'abonos-utilizados': 'abonos-utilizados',
+  // Mantenimiento subpages
+  'mant-comunidades':     'mant-comunidades',
+  'mant-oficinas':        'mant-oficinas',
+  'mant-gubernamentales': 'mant-gubernamentales',
+  'mant-chalets':         'mant-chalets',
+  'mant-aticos':          'mant-aticos',
+  'mant-bajos':           'mant-bajos',
 };
 
 function navigate(pageId) {
@@ -574,21 +628,16 @@ async function init() {
       a.href = `#${item.id}`;
       a.dataset.pageId = item.id;
 
-      let clickCount = 0;
       a.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
-        clickCount++;
         const isOpen = li.classList.contains('open');
         // Close all dropdowns
         document.querySelectorAll('.nav-dropdown.open').forEach(d => d.classList.remove('open'));
         if (!isOpen) {
-          // First click: open dropdown
           li.classList.add('open');
-        } else {
-          // Second click (dropdown already open): navigate to the page
-          navigate(item.id);
         }
+        // If already open, just close (handled above)
       });
       li.appendChild(a);
 

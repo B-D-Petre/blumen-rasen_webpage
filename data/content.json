@@ -23,33 +23,7 @@
     },
     {
       "id": "asistencia",
-      "label": "Asistencia puntual",
-      "dropdown": [
-        {
-          "id": "puesta-a-punto",
-          "label": "Puesta a punto"
-        },
-        {
-          "id": "poda-setos",
-          "label": "Poda de setos"
-        },
-        {
-          "id": "fumigacion",
-          "label": "Fumigación"
-        },
-        {
-          "id": "poda-arboles",
-          "label": "Poda de árboles"
-        },
-        {
-          "id": "abonado",
-          "label": "Abonado de jardines"
-        },
-        {
-          "id": "abonos-utilizados",
-          "label": "Los abonos"
-        }
-      ]
+      "label": "Asistencia puntual"
     },
     {
       "id": "mantenimiento",
@@ -168,38 +142,80 @@
       "hero": {
         "title": "Mantenimiento de zonas ajardinadas",
         "subtitle": "Espacios verdes impecables durante todo el año",
-        "image": ""
+        "image": "images/mantenimiento de zonas ajardinadas/Comunidades 1.jpg"
       },
       "services": [
         {
+          "id": "mant-comunidades",
           "title": "Comunidades",
           "text": "Soluciones integrales de mantenimiento para comunidades de vecinos.",
-          "image": ""
+          "image": "images/mantenimiento de zonas ajardinadas/Comunidades 1.jpg",
+          "images": [
+            "images/mantenimiento de zonas ajardinadas/Comunidades 1.jpg",
+            "images/mantenimiento de zonas ajardinadas/Comunidades 2.jpg",
+            "images/mantenimiento de zonas ajardinadas/Comunidades 3.jpg",
+            "images/mantenimiento de zonas ajardinadas/Comunidades 4.png"
+          ]
         },
         {
+          "id": "mant-oficinas",
           "title": "Oficinas",
           "text": "Entornos verdes corporativos que inspiran a sus empleados y visitantes.",
-          "image": ""
+          "image": "images/mantenimiento de zonas ajardinadas/oficinas 1.jpg",
+          "images": [
+            "images/mantenimiento de zonas ajardinadas/oficinas 1.jpg",
+            "images/mantenimiento de zonas ajardinadas/oficinas 2.jpg",
+            "images/mantenimiento de zonas ajardinadas/oficinas 3.jpg",
+            "images/mantenimiento de zonas ajardinadas/oficinas 4.jpg"
+          ]
         },
         {
+          "id": "mant-gubernamentales",
           "title": "Edificios Gubernamentales",
           "text": "Cuidado especializado para espacios institucionales y áreas públicas.",
-          "image": ""
+          "image": "images/mantenimiento de zonas ajardinadas/gubernamentales 1.jpg",
+          "images": [
+            "images/mantenimiento de zonas ajardinadas/gubernamentales 1.jpg",
+            "images/mantenimiento de zonas ajardinadas/gubernamentales 2.jpg",
+            "images/mantenimiento de zonas ajardinadas/gubernamentales 3.jpg",
+            "images/mantenimiento de zonas ajardinadas/gubernamentales 4.jpg"
+          ]
         },
         {
+          "id": "mant-chalets",
           "title": "Chalets",
           "text": "Mantenimiento exclusivo para jardines residenciales privados.",
-          "image": ""
+          "image": "images/mantenimiento de zonas ajardinadas/chalets 1.jpg",
+          "images": [
+            "images/mantenimiento de zonas ajardinadas/chalets 1.jpg",
+            "images/mantenimiento de zonas ajardinadas/chalets 2.jpg",
+            "images/mantenimiento de zonas ajardinadas/chalets 3.jpg",
+            "images/mantenimiento de zonas ajardinadas/chalets 4.jpg"
+          ]
         },
         {
+          "id": "mant-aticos",
           "title": "Aticos",
           "text": "Gestión de terrazas y espacios en altura con requerimientos especiales.",
-          "image": ""
+          "image": "images/mantenimiento de zonas ajardinadas/atico 1.jpg",
+          "images": [
+            "images/mantenimiento de zonas ajardinadas/atico 1.jpg",
+            "images/mantenimiento de zonas ajardinadas/atico 2.jpg",
+            "images/mantenimiento de zonas ajardinadas/atico 3.jpg",
+            "images/mantenimiento de zonas ajardinadas/atico 4.jpg"
+          ]
         },
         {
+          "id": "mant-bajos",
           "title": "Bajos",
           "text": "Tratamiento intensivo para patios y jardines de planta baja.",
-          "image": ""
+          "image": "images/mantenimiento de zonas ajardinadas/bajo 1.jpg",
+          "images": [
+            "images/mantenimiento de zonas ajardinadas/bajo 1.jpg",
+            "images/mantenimiento de zonas ajardinadas/bajo 2.jpg",
+            "images/mantenimiento de zonas ajardinadas/bajo 3.jpg",
+            "images/mantenimiento de zonas ajardinadas/bajo 4.jpg"
+          ]
         }
       ]
     },
@@ -319,6 +335,78 @@
         "images/main_images/abono mineral 1.jpg",
         "images/main_images/abono mantillo 1.jpg",
         "images/main_images/abono organomineral.jpeg"
+      ]
+    },
+    "mant-comunidades": {
+      "title": "Comunidades",
+      "parent": "mantenimiento",
+      "parentLabel": "Mantenimiento de zonas ajardinadas",
+      "description": "Soluciones integrales de mantenimiento para comunidades de vecinos. Nos encargamos de que las zonas comunes luzcan impecables durante todo el año.",
+      "images": [
+        "images/mantenimiento de zonas ajardinadas/Comunidades 1.jpg",
+        "images/mantenimiento de zonas ajardinadas/Comunidades 2.jpg",
+        "images/mantenimiento de zonas ajardinadas/Comunidades 3.jpg",
+        "images/mantenimiento de zonas ajardinadas/Comunidades 4.png"
+      ]
+    },
+    "mant-oficinas": {
+      "title": "Oficinas",
+      "parent": "mantenimiento",
+      "parentLabel": "Mantenimiento de zonas ajardinadas",
+      "description": "Entornos verdes corporativos que inspiran a sus empleados y visitantes. Creamos ambientes de trabajo más saludables y productivos.",
+      "images": [
+        "images/mantenimiento de zonas ajardinadas/oficinas 1.jpg",
+        "images/mantenimiento de zonas ajardinadas/oficinas 2.jpg",
+        "images/mantenimiento de zonas ajardinadas/oficinas 3.jpg",
+        "images/mantenimiento de zonas ajardinadas/oficinas 4.jpg"
+      ]
+    },
+    "mant-gubernamentales": {
+      "title": "Edificios Gubernamentales",
+      "parent": "mantenimiento",
+      "parentLabel": "Mantenimiento de zonas ajardinadas",
+      "description": "Cuidado especializado para espacios institucionales y áreas públicas. Mantenemos la imagen y el verde de edificios oficiales.",
+      "images": [
+        "images/mantenimiento de zonas ajardinadas/gubernamentales 1.jpg",
+        "images/mantenimiento de zonas ajardinadas/gubernamentales 2.jpg",
+        "images/mantenimiento de zonas ajardinadas/gubernamentales 3.jpg",
+        "images/mantenimiento de zonas ajardinadas/gubernamentales 4.jpg"
+      ]
+    },
+    "mant-chalets": {
+      "title": "Chalets",
+      "parent": "mantenimiento",
+      "parentLabel": "Mantenimiento de zonas ajardinadas",
+      "description": "Mantenimiento exclusivo para jardines residenciales privados. Su jardín siempre perfecto, en cada estación del año.",
+      "images": [
+        "images/mantenimiento de zonas ajardinadas/chalets 1.jpg",
+        "images/mantenimiento de zonas ajardinadas/chalets 2.jpg",
+        "images/mantenimiento de zonas ajardinadas/chalets 3.jpg",
+        "images/mantenimiento de zonas ajardinadas/chalets 4.jpg"
+      ]
+    },
+    "mant-aticos": {
+      "title": "Aticos",
+      "parent": "mantenimiento",
+      "parentLabel": "Mantenimiento de zonas ajardinadas",
+      "description": "Gestión de terrazas y espacios en altura con requerimientos especiales. Soluciones adaptadas a las condiciones únicas de los áticos.",
+      "images": [
+        "images/mantenimiento de zonas ajardinadas/atico 1.jpg",
+        "images/mantenimiento de zonas ajardinadas/atico 2.jpg",
+        "images/mantenimiento de zonas ajardinadas/atico 3.jpg",
+        "images/mantenimiento de zonas ajardinadas/atico 4.jpg"
+      ]
+    },
+    "mant-bajos": {
+      "title": "Bajos",
+      "parent": "mantenimiento",
+      "parentLabel": "Mantenimiento de zonas ajardinadas",
+      "description": "Tratamiento intensivo para patios y jardines de planta baja. Aprovechamos cada metro cuadrado para crear espacios verdes funcionales.",
+      "images": [
+        "images/mantenimiento de zonas ajardinadas/bajo 1.jpg",
+        "images/mantenimiento de zonas ajardinadas/bajo 2.jpg",
+        "images/mantenimiento de zonas ajardinadas/bajo 3.jpg",
+        "images/mantenimiento de zonas ajardinadas/bajo 4.jpg"
       ]
     }
   }
