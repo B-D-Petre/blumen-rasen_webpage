@@ -1,3 +1,4 @@
+# This is the Flask app, moved for Vercel compatibility
 import json
 import os
 import smtplib
@@ -12,30 +13,26 @@ load_dotenv()
 
 app = Flask(__name__)
 
-DATA_FILE = os.path.join(os.path.dirname(__file__), "data", "content.json")
+DATA_FILE = os.path.join(os.path.dirname(__file__), "../data", "content.json")
 
 SMTP_EMAIL    = os.getenv("SMTP_EMAIL")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
 NOTIFY_EMAIL  = os.getenv("NOTIFY_EMAIL")
-
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
 def load_content():
     with open(DATA_FILE, encoding="utf-8") as f:
         return json.load(f)
 
-
 # ── Public routes ─────────────────────────────────────────────────────────────
 @app.route("/")
 def index():
     return render_template("index.html")
 
-
 @app.route("/api/content")
 def get_content():
     """Return the full site content JSON used by the front-end SPA."""
     return jsonify(load_content())
-
 
 @app.route("/api/contact", methods=["POST"])
 def contact():
