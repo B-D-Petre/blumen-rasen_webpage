@@ -1,12 +1,22 @@
 import json
 import os
+import smtplib
+from email.mime.text import MIMEText
+from email.mime.multipart import MIMEMultipart
 from flask import (
     Flask, render_template, jsonify, request
 )
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), "data", "content.json")
+
+SMTP_EMAIL    = os.getenv("SMTP_EMAIL")
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD")
+NOTIFY_EMAIL  = os.getenv("NOTIFY_EMAIL")
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -38,6 +48,32 @@ def contact():
     # TODO: integrate email / CRM sending here
     print(f"[CONTACTO] De: {data.get('nombre')} <{data.get('email')}> | "
           f"Servicio: {data.get('servicio', 'N/A')} | Mensaje: {data.get('mensaje')}")
+
+    # Send email notification
+    try:
+        msg = MIMEMultipart()
+        msg["From"]    = SMTP_EMAIL
+        msg["To"]      = NOTIFY_EMAIL
+        msg["Subject"] = f"Nuevo contacto web: {data.get('nombre')}"
+        msg["Reply-To"] = data.get("email")
+
+        body = (
+            f"Nombre: {data.get('nombre')}\n"
+            f"Email: {data.get('email')}\n"
+            f"Teléfono: {data.get('telefono', 'No proporcionado')}\n"
+            f"Servicio: {data.get('servicio', 'No especificado')}\n"
+            f"\nMensaje:\n{data.get('mensaje')}\n"
+        )
+        msg.attach(MIMEText(body, "plain", "utf-8"))
+
+        with smtplib.SMTP("smtp.gmail.com", 587) as server:
+            server.starttls()
+            server.login(SMTP_EMAIL, SMTP_PASSWORD)
+            server.send_message(msg)
+
+        print("[CONTACTO] Email enviado correctamente")
+    except Exception as e:
+        print(f"[CONTACTO] Error enviando email: {e}")
 
     return jsonify({"ok": True, "message": "¡Mensaje recibido! Te contactaremos pronto."})
 

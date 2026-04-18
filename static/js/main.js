@@ -66,7 +66,10 @@ function renderInicio(data) {
     <span class="eyebrow">${SITE.site.name}</span>
     <h1>${data.hero.title}</h1>
     <p>${data.hero.subtitle}</p>
-    <button class="btn btn-primary" data-nav="${data.hero.cta_target}">${data.hero.cta_label}</button>
+    <div class="hero-cta-group">
+      <button class="btn btn-primary" data-nav="asistencia">Asistencia puntual</button>
+      <button class="btn btn-outline-white" data-nav="mantenimiento">Mantenimiento de zonas ajardinadas</button>
+    </div>
   `;
   hero.appendChild(hc);
   frag.appendChild(hero);
@@ -108,6 +111,38 @@ function renderInicio(data) {
   statsWrap.appendChild(grid);
   statsSec.appendChild(statsWrap);
   frag.appendChild(statsSec);
+
+  // Contact info bar
+  const contactBar = el('section', 'section inicio-contact');
+  const contactWrap = el('div', 'container');
+  const f = SITE.site.footer;
+  contactWrap.innerHTML = `
+    <div class="inicio-contact-grid">
+      <div class="inicio-contact-item">
+        <div class="detail-icon">📞</div>
+        <div class="detail-body">
+          <strong>Teléfono</strong>
+          <span>${f.phone}</span>
+        </div>
+      </div>
+      <div class="inicio-contact-item">
+        <div class="detail-icon">✉️</div>
+        <div class="detail-body">
+          <strong>Correo</strong>
+          <span>${f.email}</span>
+        </div>
+      </div>
+      <div class="inicio-contact-item">
+        <div class="detail-icon">📍</div>
+        <div class="detail-body">
+          <strong>Dirección</strong>
+          <span>${f.address}</span>
+        </div>
+      </div>
+    </div>
+  `;
+  contactBar.appendChild(contactWrap);
+  frag.appendChild(contactBar);
 
   // Services preview
   const srvSec = el('section', 'section section-green');
@@ -371,9 +406,7 @@ function renderMantenimiento(data) {
 function renderContactenos(data) {
   const frag = document.createDocumentFragment();
 
-  frag.appendChild(buildInnerHero(data.hero));
-
-  const sec = el('section', 'section section-alt');
+  const sec = el('section', 'section section-alt contact-page');
   const wrap = el('div', 'container');
   const grid = el('div', 'contact-grid');
 
